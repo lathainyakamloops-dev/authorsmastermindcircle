@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheAuthorsMastermind – Where Words Command Destinies</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-dark: #8a6a1e;
+    --ink: #0d0a08;
+    --parchment: #f5eed8;
+    --parchment-dark: #e8dcb8;
+    --crimson: #8b1a1a;
+    --midnight: #12100e;
+    --deep: #1a1510;
+    --text-light: #d4c8a0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--midnight);
+    color: var(--parchment);
+    overflow-x: hidden;
+  }
+
+  /* ===================== INTRO / SPLASH ===================== */
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+  }
+
+  #intro-scene {
+    position: relative;
+    width: 280px;
+    height: 380px;
+    transform-style: preserve-3d;
+    animation: bookFloat 3s ease-in-out infinite alternate, introSpin 2s ease-out forwards;
+  }
+
+  @keyframes introSpin {
+    0% { transform: rotateY(-90deg) rotateX(20deg) scale(0.3); opacity: 0; }
+    60% { transform: rotateY(20deg) rotateX(-5deg) scale(1.05); opacity: 1; }
+    100% { transform: rotateY(0deg) rotateX(0deg) scale(1); opacity: 1; }
+  }
+
+  @keyframes bookFloat {
+    from { transform: rotateY(-15deg) rotateX(5deg) translateY(0px); }
+    to { transform: rotateY(15deg) rotateX(-5deg) translateY(-20px); }
+  }
+
+  .book-3d {
+    width: 280px;
+    height: 380px;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .book-face {
+    position: absolute;
+    width: 280px;
+    height: 380px;
+    background: linear-gradient(135deg, #1a0a00 0%, #3d1a00 30%, #2a1200 60%, #1a0a00 100%);
+    border-radius: 4px 12px 12px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-shadow:
+      -8px 0 20px rgba(0,0,0,0.8),
+      inset -3px 0 10px rgba(0,0,0,0.5),
+      0 0 60px rgba(201,168,76,0.3);
+    border: 1px solid rgba(201,168,76,0.4);
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+
+  .book-face::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 3px 10px 10px 3px;
+    pointer-events: none;
+  }
+
+  .book-face::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 20px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.6), transparent);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .book-spine {
+    position: absolute;
+    width: 28px;
+    height: 380px;
+    left: -28px;
+    top: 0;
+    background: linear-gradient(180deg, #2a1500, #1a0800, #2a1500);
+    border-radius: 4px 0 0 4px;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotateY(-90deg);
+    transform-origin: right center;
+    border-right: 2px solid rgba(201,168,76,0.3);
+  }
+
+  .book-ornament {
+    color: var(--gold);
+    font-size: 2rem;
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px var(--gold);
+  }
+
+  .book-title-3d {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    text-align: center;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(201,168,76,0.8);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .book-subtitle-3d {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    color: rgba(240,208,128,0.6);
+    text-align: center;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .book-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 12px 0;
+  }
+
+  .particle-field {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: particleRise linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes particleRise {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-100px) translateX(var(--drift)); opacity: 0; }
+  }
+
+  .intro-text {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    animation: fadeInUp 1s 1.5s both;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+
+  .intro-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(201,168,76,0.8);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .enter-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--gold);
+    padding: 12px 40px;
+    cursor: pointer;
+    transition: all 0.4s;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .enter-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+    z-index: -1;
+  }
+
+  .enter-btn:hover::before { transform: scaleX(1); }
+  .enter-btn:hover { color: var(--ink); }
+
+  .intro-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s;
+  }
+
+  /* ===================== NAV ===================== */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 0 40px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(13,10,8,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: all 0.3s;
+  }
+
+  nav.scrolled {
+    height: 60px;
+    background: rgba(13,10,8,0.98);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo span { color: var(--parchment); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: rgba(212,200,160,0.7);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 100%;
+    height: 1px;
+    background: var(--gold);
+    transition: right 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { right: 0; }
+
+  .nav-cta {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--ink);
+    background: var(--gold);
+    border: none;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+  }
+
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ===================== HERO ===================== */
+  #hero {
+    min-height: 100vh;
+    padding-top: 70px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 70% 50%, rgba(139,26,26,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 50%),
+                linear-gradient(180deg, #0d0a08 0%, #12100e 100%);
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Cinzel', serif;
+    font-size: 20vw;
+    font-weight: 900;
+    color: rgba(201,168,76,0.03);
+    white-space: nowrap;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -2px;
+  }
+
+  .hero-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border: 1px solid rgba(201,168,76,0.3);
+    margin-bottom: 24px;
+    background: rgba(201,168,76,0.05);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--parchment);
+    margin-bottom: 8px;
+  }
+
+  .hero-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .hero-stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .hero-stat-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+  }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border: none;
+    padding: 16px 40px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.5);
+  }
+
+  .btn-secondary {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.5);
+    padding: 16px 40px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  /* HERO BOOK SPOTLIGHT */
+  .hero-spotlight {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .spotlight-glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+
+  .featured-book-3d {
+    position: relative;
+    width: 240px;
+    height: 340px;
+    transform-style: preserve-3d;
+    perspective: 800px;
+    animation: featuredFloat 4s ease-in-out infinite alternate;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  @keyframes featuredFloat {
+    from { transform: rotateY(-10deg) rotateX(3deg) translateY(0); }
+    to { transform: rotateY(10deg) rotateX(-3deg) translateY(-15px); }
+  }
+
+  .fb-cover {
+    width: 240px;
+    height: 340px;
+    background: linear-gradient(145deg, #1a0500, #3d0a00, #200800);
+    border-radius: 3px 10px 10px 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-shadow:
+      -10px 10px 40px rgba(0,0,0,0.8),
+      0 0 30px rgba(201,168,76,0.2),
+      inset -4px 0 12px rgba(0,0,0,0.4);
+    border: 1px solid rgba(201,168,76,0.3);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .fb-cover img {
+    width: 100%;
+    height: 60%;
+    object-fit: cover;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    opacity: 0.85;
+  }
+
+  .fb-book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    text-align: center;
+    text-shadow: 0 0 10px rgba(201,168,76,0.5);
+  }
+
+  .fb-book-author {
+    font-size: 0.7rem;
+    color: rgba(212,200,160,0.6);
+    text-align: center;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .spotlight-ring {
+    position: absolute;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 50%;
+    animation: ringExpand 3s ease-out infinite;
+  }
+
+  .spotlight-ring:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; }
+  .spotlight-ring:nth-child(2) { width: 400px; height: 400px; animation-delay: 1s; }
+  .spotlight-ring:nth-child(3) { width: 500px; height: 500px; animation-delay: 2s; }
+
+  @keyframes ringExpand {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1.1); opacity: 0; }
+  }
+
+  .book-of-month-badge {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--crimson), #6b0000);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.45rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    z-index: 10;
+    animation: badgeSpin 10s linear infinite;
+    box-shadow: 0 0 20px rgba(139,26,26,0.5);
+    text-align: center;
+    padding: 8px;
+    line-height: 1.4;
+  }
+
+  @keyframes badgeSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ===================== SECTION COMMON ===================== */
+  section { padding: 100px 0; }
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
+
+  .section-header { text-align: center; margin-bottom: 64px; }
+
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    color: var(--parchment);
+    line-height: 1.1;
+  }
+
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  .section-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto;
+  }
+
+  /* ===================== TICKER ===================== */
+  .ticker-wrap {
+    background: linear-gradient(135deg, var(--crimson), #6b0000);
+    border-top: 1px solid rgba(201,168,76,0.3);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding: 14px 0;
+    overflow: hidden;
+  }
+
+  .ticker-inner {
+    display: flex;
+    gap: 0;
+    animation: tickerScroll 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes tickerScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ticker-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ===================== BOOKS GRID ===================== */
+  #discover { background: var(--deep); }
+
+  .genre-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .filter-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    background: transparent;
+    border: 1px solid rgba(212,200,160,0.2);
+    padding: 8px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    color: var(--ink);
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 32px;
+  }
+
+  .book-card {
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    group: true;
+  }
+
+  .book-card:hover { transform: translateY(-8px); }
+
+  .book-thumb {
+    width: 100%;
+    aspect-ratio: 2/3;
+    position: relative;
+    margin-bottom: 16px;
+    border-radius: 3px 8px 8px 3px;
+    overflow: hidden;
+    box-shadow: -6px 6px 20px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.15);
+    transform-style: preserve-3d;
+    perspective: 500px;
+    transition: box-shadow 0.4s;
+  }
+
+  .book-card:hover .book-thumb {
+    box-shadow: -10px 12px 40px rgba(0,0,0,0.8), 0 0 20px rgba(201,168,76,0.2);
+  }
+
+  .book-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85) saturate(0.9);
+    transition: filter 0.4s;
+  }
+
+  .book-card:hover .book-thumb img { filter: brightness(1) saturate(1.1); }
+
+  .book-thumb-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(13,10,8,0.9) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .book-card:hover .book-thumb-overlay { opacity: 1; }
+
+  .book-quick-view {
+    width: 100%;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(13,10,8,0.8);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .book-quick-view:hover { background: var(--gold); color: var(--ink); }
+
+  .book-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    background: linear-gradient(90deg, #0a0500, #1a0a00);
+    border-right: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .book-stars {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 6px;
+  }
+
+  .star { color: var(--gold); font-size: 0.7rem; }
+
+  .book-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--parchment);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .book-card-author {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-style: italic;
+    opacity: 0.7;
+  }
+
+  .book-genre-tag {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 3px 8px;
+    border: 1px solid rgba(201,168,76,0.3);
+    margin-top: 8px;
+    background: rgba(201,168,76,0.05);
+  }
+
+  /* ===================== TOP 10 ===================== */
+  #rankings { background: var(--midnight); }
+
+  .rankings-list {
+    display: grid;
+    gap: 0;
+  }
+
+  .ranking-item {
+    display: grid;
+    grid-template-columns: 60px 80px 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ranking-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(201,168,76,0.05), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .ranking-item:hover::before { transform: scaleX(1); }
+
+  .rank-number {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.2);
+    line-height: 1;
+    transition: color 0.3s;
+  }
+
+  .ranking-item:hover .rank-number { color: rgba(201,168,76,0.5); }
+
+  .rank-number.top3 { color: rgba(201,168,76,0.6); }
+
+  .rank-thumb {
+    width: 80px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 2px 6px 6px 2px;
+    box-shadow: -4px 4px 12px rgba(0,0,0,0.5);
+    filter: brightness(0.85);
+    transition: filter 0.3s;
+  }
+
+  .ranking-item:hover .rank-thumb { filter: brightness(1); }
+
+  .rank-info-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--parchment);
+    margin-bottom: 6px;
+  }
+
+  .rank-info-author {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-style: italic;
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+
+  .rank-info-meta {
+    font-size: 0.75rem;
+    color: rgba(212,200,160,0.5);
+  }
+
+  .rank-rating {
+    text-align: right;
+  }
+
+  .rank-rating-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .rank-rating-label {
+    font-size: 0.65rem;
+    color: rgba(212,200,160,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .rank-trend {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 2px;
+    margin-top: 4px;
+    display: inline-block;
+  }
+
+  .trend-up { color: #4caf50; background: rgba(76,175,80,0.1); }
+  .trend-new { color: var(--gold); background: rgba(201,168,76,0.1); }
+
+  /* ===================== AUTHORS ===================== */
+  #authors { background: linear-gradient(180deg, var(--deep) 0%, var(--midnight) 100%); }
+
+  .authors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+  }
+
+  .author-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 32px;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .author-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .author-card:hover::before { transform: scaleX(1); }
+  .author-card:hover { border-color: rgba(201,168,76,0.4); background: rgba(255,255,255,0.05); transform: translateY(-4px); }
+
+  .author-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(201,168,76,0.3);
+    margin-bottom: 16px;
+    filter: grayscale(30%);
+    transition: filter 0.4s;
+  }
+
+  .author-card:hover .author-avatar { filter: grayscale(0); }
+
+  .author-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--parchment);
+    margin-bottom: 4px;
+  }
+
+  .author-nationality {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 12px;
+  }
+
+  .author-bio {
+    font-size: 0.85rem;
+    color: rgba(212,200,160,0.6);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .author-stats {
+    display: flex;
+    gap: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .author-stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .author-stat-label {
+    font-size: 0.7rem;
+    color: rgba(212,200,160,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ===================== EVENTS ===================== */
+  #events { background: var(--deep); }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .event-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(201,168,76,0.15);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+  }
+
+  .event-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+
+  .event-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; }
+
+  .event-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    filter: brightness(0.6) saturate(0.7);
+    transition: filter 0.4s;
+  }
+
+  .event-card.featured .event-image { height: 100%; }
+  .event-card:hover .event-image { filter: brightness(0.75) saturate(0.9); }
+
+  .event-content { padding: 28px; }
+
+  .event-type {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .event-type-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--parchment);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .event-desc { font-size: 0.9rem; color: rgba(212,200,160,0.6); line-height: 1.7; margin-bottom: 20px; }
+
+  .event-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .event-meta-item {
+    font-size: 0.75rem;
+    color: rgba(212,200,160,0.5);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .event-meta-item span { color: var(--text-light); }
+
+  .event-spots {
+    margin-top: 16px;
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+  }
+
+  .spots-bar {
+    width: 100%;
+    height: 3px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .spots-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* ===================== COUNTDOWN ===================== */
+  .countdown {
+    display: flex;
+    gap: 20px;
+    margin: 24px 0;
+  }
+
+  .count-unit {
+    text-align: center;
+    min-width: 60px;
+  }
+
+  .count-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    background: rgba(201,168,76,0.08);
+    padding: 10px 14px;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .count-label {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(212,200,160,0.4);
+    margin-top: 6px;
+  }
+
+  /* ===================== NEWSLETTER / JOIN ===================== */
+  #join { background: radial-gradient(ellipse at center, rgba(139,26,26,0.2) 0%, transparent 70%), var(--midnight); }
+
+  .join-inner {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .join-form {
+    display: flex;
+    gap: 0;
+    margin-top: 40px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .join-input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-right: none;
+    padding: 16px 24px;
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .join-input::placeholder { color: rgba(212,200,160,0.3); }
+  .join-input:focus { border-color: var(--gold); }
+
+  .join-submit {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 16px 32px;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+
+  .join-submit:hover { background: var(--gold-light); }
+
+  /* ===================== MODAL ===================== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--deep);
+    border: 1px solid rgba(201,168,76,0.3);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.4s;
+    position: relative;
+  }
+
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    z-index: 10;
+  }
+
+  .modal-close:hover { background: rgba(139,26,26,0.5); color: white; }
+
+  .modal-header {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 32px;
+    padding: 40px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .modal-cover {
+    width: 160px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 2px 8px 8px 2px;
+    box-shadow: -6px 6px 20px rgba(0,0,0,0.6);
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--parchment);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .modal-author {
+    font-size: 1rem;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .modal-body { padding: 32px 40px; }
+
+  .modal-description {
+    font-size: 1rem;
+    color: rgba(212,200,160,0.8);
+    line-height: 1.9;
+    margin-bottom: 24px;
+  }
+
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+
+  .modal-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 4px 12px;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: #080604;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 80px 0 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-brand-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .footer-brand-desc {
+    font-size: 0.9rem;
+    color: rgba(212,200,160,0.4);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .footer-social { display: flex; gap: 12px; }
+
+  .social-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .social-btn:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  .footer-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-links a {
+    font-size: 0.85rem;
+    color: rgba(212,200,160,0.4);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-copyright {
+    font-size: 0.75rem;
+    color: rgba(212,200,160,0.3);
+  }
+
+  .footer-email {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-email:hover { color: var(--gold-light); }
+
+  /* ===================== SCROLLBAR ===================== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--midnight); }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.4); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; gap: 40px; }
+    .hero-spotlight { display: none; }
+    .events-grid { grid-template-columns: 1fr; }
+    .event-card.featured { grid-column: span 1; display: block; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .modal-header { grid-template-columns: 1fr; }
+    .container { padding: 0 24px; }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+  }
+
+  /* ===================== ANIMATIONS ON SCROLL ===================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Stagger children */
+  .stagger > * { opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }
+  .stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0s; }
+  .stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.1s; }
+  .stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.2s; }
+  .stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.3s; }
+  .stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.4s; }
+  .stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.5s; }
+  .stagger.visible > *:nth-child(7) { opacity:1; transform:none; transition-delay:0.6s; }
+  .stagger.visible > *:nth-child(8) { opacity:1; transform:none; transition-delay:0.7s; }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background: var(--deep);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-left: 3px solid var(--gold);
+    padding: 16px 24px;
+    z-index: 8000;
+    transform: translateX(200%);
+    transition: transform 0.4s;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: var(--gold-light);
+    max-width: 300px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+
+  .toast.show { transform: translateX(0); }
+
+  /* Cursor dot */
+  .cursor-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9997;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ===================== INTRO SPLASH ===================== -->
+<div id="intro">
+  <div class="particle-field" id="particleField"></div>
+  <div>
+    <div id="intro-scene">
+      <div class="book-3d">
+        <div class="book-spine"></div>
+        <div class="book-face">
+          <div class="book-ornament">⟡</div>
+          <div class="book-divider"></div>
+          <div class="book-title-3d">The Authors<br>Mastermind</div>
+          <div class="book-divider"></div>
+          <div class="book-subtitle-3d">Est. 2024</div>
+          <div style="position:absolute;bottom:20px;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.4),transparent)"></div>
+          <div style="position:absolute;top:20px;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.4),transparent)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="intro-text">
+      <p class="intro-tagline">Where Words Command Destinies</p>
+      <button class="enter-btn" onclick="enterSite()">Enter the Circle</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">⟡ <span>The</span>Authors<span style="color:var(--gold)">Mastermind</span></a>
+  <ul class="nav-links">
+    <li><a href="#discover">Discover</a></li>
+    <li><a href="#rankings">Rankings</a></li>
+    <li><a href="#authors">Authors</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#join">Join</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showToast('Welcome to TheAuthorsMastermind Circle!')">Join the Circle</button>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="home">
+  <div id="hero">
+    <div class="hero-bg-text">READ</div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge reveal">✦ &nbsp; Book of the Month — April 2026</div>
+        <h1 class="hero-title reveal">Where <em>Great Minds</em><br>Find Great Books</h1>
+        <p class="hero-subtitle reveal">A global circle of readers, authors, and storytellers united by the power of the written word.</p>
+        <div class="hero-stats reveal stagger">
+          <div>
+            <div class="hero-stat-num" data-target="12400">0</div>
+            <div class="hero-stat-label">Members</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-target="240">0</div>
+            <div class="hero-stat-label">Books Curated</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-target="48">0</div>
+            <div class="hero-stat-label">Live Events</div>
+          </div>
+        </div>
+        <div class="hero-actions reveal">
+          <a href="#discover" class="btn-primary">Explore Books</a>
+          <a href="#join" class="btn-secondary">Join Now — Free</a>
+        </div>
+      </div>
+      <div class="hero-spotlight reveal">
+        <div class="spotlight-ring"></div>
+        <div class="spotlight-ring"></div>
+        <div class="spotlight-ring"></div>
+        <div class="spotlight-glow"></div>
+        <div class="featured-book-3d" onclick="openBookModal(books[0])">
+          <div class="book-of-month-badge">Book of the Month April 2026</div>
+          <div class="fb-cover">
+            <img src="https://picsum.photos/seed/mastermind1/240/200" alt="Featured Book">
+            <div class="fb-book-title">Echoes of the Eternal Mind</div>
+            <div class="fb-book-author">by Amara N. Osei</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item"><span class="ticker-dot"></span> NEW: Monthly Virtual Reading Circle — Register Now</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Featured Author Q&A: Lena Vasquez — April 18, 2026</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 12,400+ Members Worldwide</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Join TheAuthorsMastermind — Free Membership</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Writing Workshop with Marcus Obi — April 25, 2026</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Global Reading Marathon — May 3, 2026</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> NEW: Monthly Virtual Reading Circle — Register Now</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Featured Author Q&A: Lena Vasquez — April 18, 2026</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 12,400+ Members Worldwide</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Join TheAuthorsMastermind — Free Membership</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Writing Workshop with Marcus Obi — April 25, 2026</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Global Reading Marathon — May 3, 2026</span>
+  </div>
+</div>
+
+<!-- ===================== DISCOVER BOOKS ===================== -->
+<section id="discover">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Our Collection</span>
+      <h2 class="section-title">Discover <em>Stories</em> That<br>Change You</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="genre-filter reveal" id="genreFilter">
+      <button class="filter-btn active" onclick="filterBooks('all', this)">All</button>
+      <button class="filter-btn" onclick="filterBooks('Fiction', this)">Fiction</button>
+      <button class="filter-btn" onclick="filterBooks('Non-Fiction', this)">Non-Fiction</button>
+      <button class="filter-btn" onclick="filterBooks('Mystery', this)">Mystery</button>
+      <button class="filter-btn" onclick="filterBooks('Sci-Fi', this)">Sci-Fi</button>
+      <button class="filter-btn" onclick="filterBooks('Poetry', this)">Poetry</button>
+      <button class="filter-btn" onclick="filterBooks('Historical', this)">Historical</button>
+    </div>
+    <div class="books-grid stagger" id="booksGrid">
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RANKINGS ===================== -->
+<section id="rankings">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Leaderboard</span>
+      <h2 class="section-title">Top <em>10</em> This Week</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="rankings-list" id="rankingsList"></div>
+  </div>
+</section>
+
+<!-- ===================== AUTHORS ===================== -->
+<section id="authors">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Meet the Voices</span>
+      <h2 class="section-title">Featured <em>Authors</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="authors-grid stagger" id="authorsGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== EVENTS ===================== -->
+<section id="events">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Gather &amp; Connect</span>
+      <h2 class="section-title">Upcoming <em>Events</em></h2>
+      <div class="section-divider"></div>
+      <div class="countdown" style="justify-content:center" id="countdown">
+        <div class="count-unit"><span class="count-num" id="cd-days">00</span><div class="count-label">Days</div></div>
+        <div class="count-unit"><span class="count-num" id="cd-hours">00</span><div class="count-label">Hours</div></div>
+        <div class="count-unit"><span class="count-num" id="cd-mins">00</span><div class="count-label">Mins</div></div>
+        <div class="count-unit"><span class="count-num" id="cd-secs">00</span><div class="count-label">Secs</div></div>
+      </div>
+      <p style="font-size:0.8rem;color:rgba(212,200,160,0.4);letter-spacing:2px;font-family:'Cinzel',serif;text-transform:uppercase">Until Next Event — Virtual Author Q&A: April 18</p>
+    </div>
+    <div class="events-grid" id="eventsGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== JOIN / NEWSLETTER ===================== -->
+<section id="join">
+  <div class="container">
+    <div class="join-inner">
+      <span class="section-eyebrow reveal">Free Membership</span>
+      <h2 class="section-title reveal">Join the <em>Circle</em></h2>
+      <div class="section-divider reveal"></div>
+      <p class="reveal" style="font-size:1rem;color:rgba(212,200,160,0.6);line-height:1.9;margin-bottom:8px">Become part of a global community of readers, writers, and thinkers. Get curated book recommendations, access to exclusive events, and connect with authors and fellow members.</p>
+      <div class="join-form reveal">
+        <input class="join-input" type="email" placeholder="Your email address..." id="joinEmail">
+        <button class="join-submit" onclick="handleJoin()">Join the Circle</button>
+      </div>
+      <p style="font-size:0.75rem;color:rgba(212,200,160,0.3);margin-top:16px;letter-spacing:1px" class="reveal">Or contact us directly: <a href="mailto:Authorsmastermindcirclecontact@gmail.com" class="footer-email">Authorsmastermindcirclecontact@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">⟡ TheAuthorsMastermind</div>
+        <p class="footer-brand-desc">A global book club uniting readers, writers, and thinkers. Curated reads, live events, and a community where words command destinies.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" title="Twitter/X">𝕏</a>
+          <a href="#" class="social-btn" title="Instagram">◈</a>
+          <a href="#" class="social-btn" title="Facebook">⊞</a>
+          <a href="mailto:Authorsmastermindcirclecontact@gmail.com" class="social-btn" title="Email">✉</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Explore</div>
+        <ul class="footer-links">
+          <li><a href="#discover">Discover Books</a></li>
+          <li><a href="#rankings">Top 10 Rankings</a></li>
+          <li><a href="#authors">Featured Authors</a></li>
+          <li><a href="#events">Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Community</div>
+        <ul class="footer-links">
+          <li><a href="#join">Join Free</a></li>
+          <li><a href="#events">Reading Circles</a></li>
+          <li><a href="#events">Workshops</a></li>
+          <li><a href="#events">Author Q&amp;As</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:Authorsmastermindcirclecontact@gmail.com">Email Us</a></li>
+          <li><a href="#join">Newsletter</a></li>
+          <li><a href="#join">Submit Your Book</a></li>
+          <li><a href="#join">Partner With Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2026 TheAuthorsMastermind. All rights reserved.</p>
+      <a href="mailto:Authorsmastermindcirclecontact@gmail.com" class="footer-email">Authorsmastermindcirclecontact@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BOOK MODAL ===================== -->
+<div class="modal-overlay" id="bookModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header" id="modalHeader"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+// ===== DATA =====
+const books = [
+  { id:1, title:"Echoes of the Eternal Mind", author:"Amara N. Osei", genre:"Fiction", rating:4.9, pages:392, img:"https://picsum.photos/seed/book1/400/600", year:2026, desc:"A sweeping novel about memory, identity, and the invisible threads connecting generations across continents. Winner of the International Masters Prize.", readers:"1.8M", time:"7h 12m" },
+  { id:2, title:"The Midnight Cartographer", author:"Lena Vasquez", genre:"Mystery", rating:4.7, pages:318, img:"https://picsum.photos/seed/book2/400/600", year:2026, desc:"A riveting mystery set in 1920s Lisbon, where a young cartographer discovers maps that reveal not just geography but hidden truths about human nature.", readers:"940K", time:"5h 45m" },
+  { id:3, title:"Daughters of the Iron Coast", author:"Sade Adeyemi", genre:"Historical", rating:4.8, pages:456, img:"https://picsum.photos/seed/book3/400/600", year:2025, desc:"A richly imagined saga spanning three generations of women whose lives intersect at the crossroads of empire, resistance, and love.", readers:"2.1M", time:"8h 30m" },
+  { id:4, title:"Syntax of Stars", author:"Kai Nakamura", genre:"Sci-Fi", rating:4.6, pages:280, img:"https://picsum.photos/seed/book4/400/600", year:2026, desc:"In a future where language is code, one linguist-programmer discovers a message hidden in the fabric of the universe itself.", readers:"620K", time:"4h 58m" },
+  { id:5, title:"The Atlas of Grief", author:"Miriam Halabi", genre:"Non-Fiction", rating:4.5, pages:244, img:"https://picsum.photos/seed/book5/400/600", year:2025, desc:"A beautifully written exploration of how human beings across cultures and centuries have mapped and navigated loss.", readers:"810K", time:"4h 15m" },
+  { id:6, title:"Rooms Without Ceilings", author:"Tendai Chikwanda", genre:"Poetry", rating:4.9, pages:128, img:"https://picsum.photos/seed/book6/400/600", year:2026, desc:"A debut poetry collection that tears open the sky. Luminous, urgent, and utterly original—these poems remake the world with each reading.", readers:"350K", time:"2h 10m" },
+  { id:7, title:"The Quiet Conspiracy", author:"Elena Marchetti", genre:"Mystery", rating:4.4, pages:378, img:"https://picsum.photos/seed/book7/400/600", year:2026, desc:"When a celebrated novelist is found dead the morning her final book is published, journalist Cara Sol unravels a conspiracy decades in the making.", readers:"720K", time:"6h 44m" },
+  { id:8, title:"Architecture of Souls", author:"Marcus Obi", genre:"Fiction", rating:4.8, pages:412, img:"https://picsum.photos/seed/book8/400/600", year:2025, desc:"A stunning meditation on faith, family, and the structures we build to house our deepest selves. Finalist for the Booker Prize.", readers:"1.3M", time:"7h 48m" },
+  { id:9, title:"Fracture Lines", author:"Ingrid Thorvald", genre:"Historical", rating:4.6, pages:340, img:"https://picsum.photos/seed/book9/400/600", year:2026, desc:"Set against the collapse of the Soviet Union, this novel follows four strangers whose lives intersect at a pivotal moment in history.", readers:"890K", time:"6h 05m" },
+  { id:10, title:"Becoming Frequencies", author:"Yuki Tanigawa", genre:"Sci-Fi", rating:4.7, pages:295, img:"https://picsum.photos/seed/book10/400/600", year:2025, desc:"A mind-bending journey through quantum consciousness as one woman discovers she can experience reality at the frequency of light.", readers:"540K", time:"5h 22m" },
+  { id:11, title:"The Honey Mouth", author:"Adaeze Okwu", genre:"Fiction", rating:4.5, pages:260, img:"https://picsum.photos/seed/book11/400/600", year:2026, desc:"A lyrical novel about a poet who returns to her grandmother's village and discovers a tradition of oral storytelling that rewrites her own history.", readers:"430K", time:"4h 40m" },
+  { id:12, title:"Beneath the Borrowed Sun", author:"Soren Lindqvist", genre:"Non-Fiction", rating:4.3, pages:220, img:"https://picsum.photos/seed/book12/400/600", year:2025, desc:"An extraordinary memoir of survival, migration, and the resilience of the human spirit across three decades and four continents.", readers:"670K", time:"3h 58m" },
+];
+
+const authors = [
+  { name:"Amara N. Osei", nationality:"Ghanaian-British", bio:"Award-winning author of three novels translated into 28 languages. Known for her luminous prose and fearless exploration of identity and belonging.", books:3, awards:4, img:"https://picsum.photos/seed/author1/200/200" },
+  { name:"Lena Vasquez", nationality:"Spanish-Argentine", bio:"A master of atmospheric mystery fiction, Lena has spent a decade crafting worlds where the past is never truly past.", books:5, awards:2, img:"https://picsum.photos/seed/author2/200/200" },
+  { name:"Marcus Obi", nationality:"Nigerian", bio:"Booker Prize finalist whose fiction examines the architecture of family and faith with devastating precision and unforgettable tenderness.", books:4, awards:3, img:"https://picsum.photos/seed/author3/200/200" },
+  { name:"Kai Nakamura", nationality:"Japanese-American", bio:"A visionary voice in speculative fiction, Kai writes at the intersection of technology, language, and what it means to be human.", books:2, awards:1, img:"https://picsum.photos/seed/author4/200/200" },
+  { name:"Sade Adeyemi", nationality:"Nigerian-French", bio:"Epic historical novelist whose multi-generational sagas have redefined the possibilities of African storytelling on the world stage.", books:6, awards:5, img:"https://picsum.photos/seed/author5/200/200" },
+  { name:"Tendai Chikwanda", nationality:"Zimbabwean-British", bio:"Debut poet whose collection Rooms Without Ceilings has been described as the most electric debut in a decade.", books:1, awards:2, img:"https://picsum.photos/seed/author6/200/200" },
+];
+
+const events = [
+  { title:"Virtual Author Q&A: Lena Vasquez", type:"Live Q&A", date:"April 18, 2026", time:"7:00 PM GMT", desc:"Join Lena for an intimate conversation about The Midnight Cartographer, her writing process, and what's next. Open to all members.", spots:127, total:200, img:"https://picsum.photos/seed/event1/800/400", featured:true },
+  { title:"Monthly Reading Circle: Echoes of the Eternal Mind", type:"Book Discussion", date:"April 22, 2026", time:"6:00 PM EST", desc:"Community discussion of Amara N. Osei's acclaimed novel—chapter by chapter, theme by theme.", spots:45, total:80, img:"https://picsum.photos/seed/event2/600/300" },
+  { title:"Writing Workshop with Marcus Obi", type:"Workshop", date:"April 25, 2026", time:"3:00 PM WAT", desc:"Learn narrative architecture from a Booker Prize finalist. Limited seats for an immersive writing session.", spots:8, total:30, img:"https://picsum.photos/seed/event3/600/300" },
+  { title:"Global Reading Marathon 2026", type:"Community Event", date:"May 3, 2026", time:"All Day", desc:"Celebrate World Book Day with readers across every continent in our 24-hour reading marathon.", spots:500, total:1000, img:"https://picsum.photos/seed/event4/600/300" },
+];
+
+// ===== INTRO =====
+function createParticles() {
+  const field = document.getElementById('particleField');
+  for(let i=0;i<60;i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      animation-duration: ${4+Math.random()*8}s;
+      animation-delay: ${Math.random()*6}s;
+      --drift: ${(Math.random()-0.5)*100}px;
+      opacity:0;
+      width:${1+Math.random()*3}px;
+      height:${1+Math.random()*3}px;
+    `;
+    field.appendChild(p);
+  }
+}
+createParticles();
+
+function enterSite() {
+  const intro = document.getElementById('intro');
+  intro.classList.add('intro-hidden');
+  setTimeout(() => { intro.style.display = 'none'; document.body.style.overflow = ''; }, 800);
+  startCounters();
+}
+
+// Auto-enter after 8s
+setTimeout(() => {
+  const intro = document.getElementById('intro');
+  if(intro && !intro.classList.contains('intro-hidden')) enterSite();
+}, 8000);
+
+// ===== RENDER BOOKS =====
+function renderBooks(filtered) {
+  const grid = document.getElementById('booksGrid');
+  const list = filtered || books;
+  grid.innerHTML = list.map(b => `
+    <div class="book-card" onclick="openBookModal(${JSON.stringify(b).replace(/"/g,'&quot;')})">
+      <div class="book-thumb">
+        <div class="book-spine"></div>
+        <img src="${b.img}" alt="${b.title}" loading="lazy">
+        <div class="book-thumb-overlay">
+          <button class="book-quick-view">Quick View</button>
+        </div>
+      </div>
+      <div class="book-stars">${'★'.repeat(Math.floor(b.rating))}${b.rating%1>=0.5?'½':''}</div>
+      <div class="book-card-title">${b.title}</div>
+      <div class="book-card-author">${b.author}</div>
+      <div class="book-genre-tag">${b.genre}</div>
+    </div>
+  `).join('');
+  // trigger stagger
+  setTimeout(() => grid.classList.add('visible'), 100);
+}
+renderBooks();
+
+function filterBooks(genre, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = genre === 'all' ? books : books.filter(b => b.genre === genre);
+  const grid = document.getElementById('booksGrid');
+  grid.style.opacity = '0';
+  setTimeout(() => {
+    renderBooks(filtered);
+    grid.style.opacity = '1';
+    grid.style.transition = 'opacity 0.4s';
+  }, 200);
+}
+
+// ===== RENDER RANKINGS =====
+function renderRankings() {
+  const container = document.getElementById('rankingsList');
+  container.innerHTML = books.slice(0,10).map((b,i) => `
+    <div class="ranking-item" onclick="openBookModal(${JSON.stringify(b).replace(/"/g,'&quot;')})">
+      <div class="rank-number ${i<3?'top3':''}">${String(i+1).padStart(2,'0')}</div>
+      <img class="rank-thumb" src="${b.img}" alt="${b.title}" loading="lazy">
+      <div>
+        <div class="rank-info-title">${b.title}</div>
+        <div class="rank-info-author">${b.author}</div>
+        <div class="rank-info-meta">${b.pages} pages · ${b.genre} · ${b.time}</div>
+        <span class="rank-trend ${i<3?'trend-up':'trend-new'}">${i<3?'↑ Trending':'✦ New'}</span>
+      </div>
+      <div class="rank-rating">
+        <div class="rank-rating-num">${b.rating}</div>
+        <div class="rank-rating-label">Rating</div>
+        <div style="font-size:0.7rem;color:var(--text-light);margin-top:4px">${b.readers} readers</div>
+      </div>
+    </div>
+  `).join('');
+}
+renderRankings();
+
+// ===== RENDER AUTHORS =====
+function renderAuthors() {
+  const grid = document.getElementById('authorsGrid');
+  grid.innerHTML = authors.map(a => `
+    <div class="author-card" onclick="showToast('Viewing ${a.name}\\'s profile...')">
+      <img class="author-avatar" src="${a.img}" alt="${a.name}">
+      <div class="author-name">${a.name}</div>
+      <div class="author-nationality">${a.nationality}</div>
+      <div class="author-bio">${a.bio}</div>
+      <div class="author-stats">
+        <div>
+          <div class="author-stat-num">${a.books}</div>
+          <div class="author-stat-label">Books</div>
+        </div>
+        <div>
+          <div class="author-stat-num">${a.awards}</div>
+          <div class="author-stat-label">Awards</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+renderAuthors();
+
+// ===== RENDER EVENTS =====
+function renderEvents() {
+  const grid = document.getElementById('eventsGrid');
+  grid.innerHTML = events.map((e,i) => `
+    <div class="event-card ${e.featured?'featured':''}">
+      <img class="event-image" src="${e.img}" alt="${e.title}">
+      <div class="event-content">
+        <div class="event-type">
+          <span class="event-type-dot"></span>
+          ${e.type}
+        </div>
+        <div class="event-title">${e.title}</div>
+        <div class="event-desc">${e.desc}</div>
+        <div class="event-meta">
+          <div class="event-meta-item">📅 <span>${e.date}</span></div>
+          <div class="event-meta-item">🕐 <span>${e.time}</span></div>
+        </div>
+        <div class="event-spots">
+          ${e.spots} / ${e.total} spots remaining
+          <div class="spots-bar"><div class="spots-fill" style="width:${(1-e.spots/e.total)*100}%"></div></div>
+        </div>
+        <br>
+        <a href="mailto:Authorsmastermindcirclecontact@gmail.com?subject=Register for: ${encodeURIComponent(e.title)}" class="btn-primary" style="font-size:0.65rem;padding:12px 28px">Register Now</a>
+      </div>
+    </div>
+  `).join('');
+}
+renderEvents();
+
+// ===== MODAL =====
+function openBookModal(book) {
+  if(typeof book === 'string') { try { book = JSON.parse(book); } catch(e) { return; } }
+  document.getElementById('modalHeader').innerHTML = `
+    <img class="modal-cover" src="${book.img}" alt="${book.title}">
+    <div>
+      <div class="modal-title">${book.title}</div>
+      <div class="modal-author">by ${book.author}</div>
+      <div class="book-stars" style="margin-bottom:12px">${'★'.repeat(Math.floor(book.rating))} ${book.rating}</div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px">
+        <div><div class="hero-stat-num" style="font-size:1.2rem">${book.pages}</div><div class="hero-stat-label" style="font-size:0.65rem">Pages</div></div>
+        <div><div class="hero-stat-num" style="font-size:1.2rem">${book.readers}</div><div class="hero-stat-label" style="font-size:0.65rem">Readers</div></div>
+        <div><div class="hero-stat-num" style="font-size:1.2rem">${book.time}</div><div class="hero-stat-label" style="font-size:0.65rem">Read Time</div></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('modalBody').innerHTML = `
+    <p class="modal-description">${book.desc}</p>
+    <div class="modal-tags">
+      <span class="modal-tag">${book.genre}</span>
+      <span class="modal-tag">${book.year}</span>
+      <span class="modal-tag">★ ${book.rating}</span>
+    </div>
+    <div class="modal-actions">
+      <a href="mailto:Authorsmastermindcirclecontact@gmail.com?subject=I want to discuss: ${encodeURIComponent(book.title)}" class="btn-primary" style="font-size:0.65rem;padding:12px 28px">Join Discussion</a>
+      <button class="btn-secondary" style="font-size:0.65rem;padding:12px 28px" onclick="showToast('Added to your reading list!');closeModal()">Add to List</button>
+    </div>
+  `;
+  document.getElementById('bookModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('bookModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('bookModal').addEventListener('click', function(e) {
+  if(e.target === this) closeModal();
+});
+
+// ===== COUNTDOWN =====
+function updateCountdown() {
+  const target = new Date('April 18, 2026 19:00:00 GMT').getTime();
+  const now = new Date().getTime();
+  const diff = target - now;
+  if(diff < 0) return;
+  document.getElementById('cd-days').textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .stagger').forEach(el => observer.observe(el));
+
+// ===== COUNTER ANIMATION =====
+function startCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const suffix = target >= 1000 ? '+' : '';
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current).toLocaleString() + suffix;
+      if(current >= target) clearInterval(timer);
+    }, 25);
+  });
+}
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ===== JOIN =====
+function handleJoin() {
+  const email = document.getElementById('joinEmail').value.trim();
+  if(!email || !email.includes('@')) { showToast('Please enter a valid email address.'); return; }
+  window.location.href = `mailto:Authorsmastermindcirclecontact@gmail.com?subject=New Member Signup&body=Hello, I'd like to join TheAuthorsMastermind circle.%0A%0AMy email: ${email}`;
+  showToast('Welcome to the Circle! Redirecting...');
+}
+
+// ===== CUSTOM CURSOR =====
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+function animCursor() {
+  dot.style.left = mx+'px';
+  dot.style.top = my+'px';
+  rx += (mx-rx)*0.12;
+  ry += (my-ry)*0.12;
+  ring.style.left = rx+'px';
+  ring.style.top = ry+'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+</script>
+</body>
+</html>
